@@ -2,6 +2,8 @@
 
 set -e
 
-chown www-data:www-data /var/log
+python /opt/app/wait_for_db.py
+python /opt/app/manage.py migrate --noinput
+python /opt/app/manage.py collectstatic --noinput
 
-uwsgi --strict --ini /etc/app/uwsgi.ini
+exec uwsgi --strict --ini /opt/app/uwsgi.ini

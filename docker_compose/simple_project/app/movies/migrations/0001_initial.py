@@ -13,6 +13,10 @@ class Migration(migrations.Migration):
     dependencies = []
 
     operations = [
+        migrations.RunSQL(
+            sql='CREATE SCHEMA IF NOT EXISTS content;',
+            reverse_sql=migrations.RunSQL.noop,
+        ),
         migrations.CreateModel(
             name='FilmWork',
             fields=[
@@ -111,7 +115,7 @@ class Migration(migrations.Migration):
                 (
                     'role',
                     models.CharField(
-                        choices=[('actor', 'actor'), ('director', 'director'), ('producer', 'producer')],
+                        choices=[('actor', 'actor'), ('director', 'director'), ('writer', 'writer')],
                         default='actor',
                         max_length=10,
                         verbose_name='role',
