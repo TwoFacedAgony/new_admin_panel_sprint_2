@@ -31,3 +31,19 @@
 - Для задания дана базовая структура, которой можно пользоваться.
 - При настройке docker-compose важно проверять пути до папок. Большинство проблем связанно именно с этим.
 
+## Запуск
+
+Из папки `docker_compose/simple_project`:
+
+```text
+copy .env.example .env
+docker compose up -d --build
+```
+
+В `.env` должны быть заданы `SECRET_KEY`, `POSTGRES_DB`, `POSTGRES_USER` и `POSTGRES_PASSWORD`. Если файла `.env` ещё нет, скопируйте пример и заполните секрет и пароль.
+
+При старте контейнер Django ждёт PostgreSQL, применяет миграции и собирает статику командой `python manage.py collectstatic --noinput`. Nginx ждёт готовности Django и забирает статику из общего тома `static_volume`.
+
+Админка: `http://localhost/admin/`
+API: `http://localhost/api/v1/movies/`
+
